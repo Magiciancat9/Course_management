@@ -26,6 +26,57 @@ unrelated to the synthetic course.
 | FD-F08-02 | Student, same course | Check both analytics and gradebook endpoints. The service denies each request and returns no analytics or CSV. | HTTP 403 for both routes. |
 | FD-F08-03 | Instructor export with synthetic Thai text, commas, quotes, line breaks and formula-like text | Import the same export in a named desktop spreadsheet app. Verify field boundaries, text rendering, formula neutralization and the distinction between zero and blank. | Application and version, import options, screenshot and actual outcomes. |
 
+## FastTrack handoff for #129 and #130
+
+**Status on 3 December 2026 at 23:20 Asia/Bangkok:** Final UAT setup is pending.
+The [existing app](https://course-pms-859617270560.asia-southeast1.run.app/)
+reported `dd9d85ac9f0f6b21f9503c1031173992fb69ce35` and database readiness.
+Cloud Run reported `course-pms-00015-lrr` receiving 100% of traffic.
+That is the Deliverable 2 candidate before F-08. [PR #133](https://github.com/Magiciancat9/Course_management/pull/133)
+has passed regression and awaits independent review. Verify URL, source SHA or
+tag, revision and traffic again after the new deployment.
+
+| Fixture | Required verification on the serving candidate |
+| --- | --- |
+| Three unassigned Students | Verify fresh login, STUDENT role and no membership in the same designated synthetic course for each account. Reserve them for team-creation and membership cases. The previously used S1–S3 are excluded from this cohort. |
+| Fourth unassigned Student | Verify the same starting state for a distinct fourth account if testing the three-member capacity limit. Without a fourth verified account, record capacity as SKIPPED and run the agreed duplicate-member rejection case separately. |
+| Instructor and foreign-team Student | Verify both can sign in and see the designated course. Record the Instructor role and the foreign Student's distinct team. Confirm scope with the actual test records. |
+| Peer Evaluation | Record the IDs of a published milestone at or past its deadline, a saved submission on the selected team, and at least two current teammates. Confirm both teammates can sign in and identify the same eligible milestone. |
+| Analytics and CSV | Record the course and milestone IDs and the baseline timestamp. Sign in as Instructor, open **Analytics & Export**, and select the verified course. Count saved teams, published milestones, current submissions and published grades independently before comparing the dashboard and CSV. |
+
+The shared handoff should contain the verified fixture aliases, roles, course
+and starting memberships. Send login details separately in private. The course
+name, milestone, account list and observed metrics are filled only after
+verification on the serving release.
+
+### Planned analytics baseline
+
+For a course with exactly three teams and one published milestone, use one
+current submitted version with published score 0, one current submission with
+no published score, and one team with no submission. Expected values for that
+fixture are 2/3 teams submitted (66.67%), one graded and one ungraded
+submission, and three CSV data rows plus one header. Team A has score 0.
+Team B has submission data and a blank score. Team C has blank submission and
+score cells. Count CSV records with a parser or spreadsheet import so embedded
+line breaks stay within their cells.
+
+Capture the recorded starting values before FastTrack changes any data. If
+the starting records differ from the proposed fixture, calculate new expected
+counts from the actual saved records before comparing the dashboard and file.
+
+### Proposed scope for write cases
+
+Before inviting FastTrack to start write cases, confirm the exact synthetic
+course and the record IDs they may change. Preserve the baseline records
+used for peer and analytics checks. Let FastTrack create separately named
+synthetic teams, proposals, milestones, submissions, grades and task updates
+only in the named course and on fixture records explicitly listed in that
+handoff. Use the peer-evaluation fixture for the designated peer case only.
+After each successful write, reload or sign in again and verify the persisted
+result. Record the case ID, affected record IDs, expected and actual result,
+tester and serving release. Write-case authorization remains pending until
+the course and allowed records are identified.
+
 ## Automated evidence for #127
 
 | Feature | Contract | Tests to cite alongside deployed observations |
