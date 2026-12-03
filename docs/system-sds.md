@@ -1,10 +1,11 @@
 # System-Level Software Design Specification
 
-**26 Nov 2026 reconciliation (#100).** The [version/release register](sprints/deliverable-2/continuity-and-status.md)
-distinguishes accepted S2, deployed S1–F07 main `dd9d85a`, and reviewed F08
-staging `14178f1` (#124). Architecture/API below describe implemented staging;
-F08 is not yet deployed main. Requirements/contracts and numbered AC/STS/DoD
-retain their reviewed scope and explicit verification limits.
+**Final Delivery candidate, 3 December 2026 ([#129](https://github.com/Magiciancat9/Course_management/issues/129)).**
+[Promotion PR #133](https://github.com/Magiciancat9/Course_management/pull/133) proposes reviewed staging
+`bf4c05a`, including F-08, with a test-only fixture clock fix at `653ad3c`.
+The last recorded deployed version is the S1–F07 candidate `dd9d85a`. The architecture below describes the proposed release.
+The [workflow evidence plan](sprints/final-delivery/workflow-evidence.md) records
+the checks to run against the serving version before final acceptance.
 
 ## 1. Architecture and responsibility
 
@@ -16,7 +17,7 @@ retain their reviewed scope and explicit verification limits.
 | Prisma / PostgreSQL | Typed client, persistent users/team/proposal, revoked JWTs, catalogue, immutable submission content/publications and attributed task events |
 | Delivery | Reusable GitHub CI on disposable PostgreSQL, multi-stage Docker, Artifact Registry, reviewed-main guard and WIF-based Cloud Run/SQL/Secret Manager release |
 | Peer evaluation (#101) | Confidential API/UI, completion/membership/version validation, explicit DTOs/no-store; reviewed #122 and deployed #123 |
-| F08 analytics/CSV (#124 staging) | Instructor-only coherent snapshot and byte-preserving CSV download; implemented/tested/reviewed; not deployed main |
+| F08 analytics/CSV (#124; promotion #133) | Instructor-only coherent snapshot and byte-preserving CSV download; uses existing persisted data without new tables |
 
 ```mermaid
 flowchart LR
@@ -38,9 +39,10 @@ no new instructor-assignment/enrolment subsystem is silently assumed.
 
 ## 2. Current data model and durable invariants
 
-The #101 feature schema has 14 models; reviewed S3-TASK staging has 13.
-Deployed S2-MAIN has the original 11; Task/TaskEvent are reviewed on S3
-staging, and PeerEvaluation exists on the new feature candidate only.
+The proposed release retains the 14-model schema deployed with the F-07
+candidate. Task, TaskEvent and PeerEvaluation extend the 11-model Sprint 2
+baseline. F-08 uses existing course, team, proposal, milestone, submission and
+grade records through read-only routes. It introduces no SQL migration.
 
 ```mermaid
 erDiagram

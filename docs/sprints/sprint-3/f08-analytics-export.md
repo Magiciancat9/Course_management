@@ -18,6 +18,11 @@ contract reviewer `martinvadre` (PR #107); independent code reviewer
 **Links:** FR-11/12; NFR-01/02/04; F-03, F-05/F-06 and F-07 data contracts.
 **Implemented / executed / accepted:** YES / PASS (`S3-F08-T01`–`T12` automated; desktop GUI import unexecuted) / independently reviewed and merged staging #124; production acceptance pending.
 
+**Final Delivery evidence ([#128](https://github.com/Magiciancat9/Course_management/issues/128)).**
+See [F-08 execution steps](../final-delivery/workflow-evidence.md) for the
+serving-version workflow evidence and reference tests (S3-F08-T04, T06, T07, T09 and T12).
+Deployed observations are pending promotion and execution.
+
 ## 1. Feature SDS, workflow and layers
 
 Instructor selects an existing course, reads a real database snapshot of team
@@ -135,7 +140,7 @@ The proposed guard must be reviewed and tested; quoting alone is insufficient.
 | S3-F08-AC09 | Concurrent submission/grade updates cannot produce mixed-version grades or inconsistent aggregate/export snapshots | S3-F08-T10 |
 | S3-F08-AC10 | Instructor dashboard/export UI uses real data with loading/empty/error/session safety and persisted cross-feature evidence | S3-F08-T11, S3-F08-T12 |
 
-## 6. STS — PLANNED / NOT RUN
+## 6. STS and execution references
 
 Fixtures include three teams, proposal NONE/DRAFT/APPROVED/REVISION_REQUESTED
 variants, draft/published milestones, versioned submissions, draft/published
