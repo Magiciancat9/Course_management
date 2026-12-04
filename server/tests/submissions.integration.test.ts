@@ -12,7 +12,7 @@ describe('F-05: real API/PostgreSQL submissions, immutable versions and access',
   let student: string;
   let foreign: string;
   let instructor: string;
-  const deadline = new Date('2026-11-29T16:59:00.000Z');
+  const deadline = new Date(Date.now() + 24 * 60 * 60 * 1000);
   const body = (expectedVersion = 0) => ({
     expectedVersion,
     repoUrl: '  https://github.com/example/course-pms  ',
@@ -37,7 +37,7 @@ describe('F-05: real API/PostgreSQL submissions, immutable versions and access',
     await prisma.projectProposal.update({ where: { teamId: fixture.teamAlpha.id }, data: { status: 'APPROVED' } });
     const milestone = await prisma.milestone.create({ data: {
       courseId: fixture.course.id, title: 'Sprint 2 submission', description: 'Submit reviewed source and report.',
-      dueDate: deadline, weightPercent: 25, status: 'PUBLISHED', publishedAt: new Date('2026-11-25T00:00:00Z'),
+      dueDate: deadline, weightPercent: 25, status: 'PUBLISHED', publishedAt: new Date(),
     } });
     milestoneId = milestone.id;
   });
@@ -121,7 +121,7 @@ describe('F-05: real API/PostgreSQL submissions, immutable versions and access',
     vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(new Date(deadline.getTime() + offset));
     try {
-      // The simulated deadline is days after fixture setup. Issue the real
+      // The simulated deadline is a day after fixture setup. Issue the real
       // session at the simulated time instead of using an expired 8h JWT.
       const saved = await put(body(), signAuthToken(fixture.pawarit));
       expect(saved.status).toBe(201);
