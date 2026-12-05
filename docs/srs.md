@@ -8,11 +8,13 @@
 
 ---
 
-**26 Nov 2026 reconciliation (#100).** This complete product baseline retains its original
-requirements. F01–F07 are implemented/reviewed/deployed on main `dd9d85a`;
-accepted Sprint 2 is tagged `v1.1.0-sprint2`. F08 is implemented/tested/reviewed
-on staging `14178f1` (#124), with production acceptance still pending. The
-[version/release register](sprints/deliverable-2/continuity-and-status.md) separates actual source-specific results and remaining checks.
+**Final Delivery reconciliation (#127, 5 December 2026 ICT).** The approved
+product baseline remains in effect. F-01 through F-08 are deployed at main
+commit `c0ce30634df6dea5cc61c34e108c188287834078` via PR #133. FastTrack
+accepted this release with limitations. The [final evidence map](sprints/final-delivery/evidence-map.md)
+records the CI, deployed checks, and same-source local checks. The
+[26 November release register](sprints/deliverable-2/continuity-and-status.md)
+retains the earlier evidence, including the accepted Sprint 2 tag.
 
 ## 1. Stakeholder Problem and Context
 
@@ -139,10 +141,12 @@ F-04/F-05/F-06 are implemented and reviewed in PR #116/#117/#118. The
 [Sprint 2 release ledger](sprints/sprint-2/accepted-release.md) maps all AC
 to actual files/results and the accepted immutable main/tag. F07 task AC01-06
 and peer AC07-12 are implemented, independently reviewed (#120/#122), and
-verified/deployed via #123. F08 AC01-10 have actual automated execution and
-independent review/staging integration #124; production promotion and desktop
-spreadsheet GUI evidence remain. The [per-AC register](sprints/deliverable-2/verification-register.md)
-records actual implementation/run/result/source and partial UI checks.
+verified/deployed via #123. F-08 was reviewed in #124 and promoted to main with
+#133. The final main CI reran its automated verification. FastTrack confirmed
+the live Analytics/CSV baseline and the same-source local authorization
+results. #129 records an automated Calc import and the remaining interactive
+Calc check. The [per-AC register](sprints/deliverable-2/verification-register.md)
+retains test assignments and historical scope.
 
 The refreshed UI and Quick Fill removal were implemented in PR #110.
 Authenticated email/password, team/member functions and backend access control
@@ -159,12 +163,10 @@ A single numerical score and written feedback implement F-06; no separate
 configurable rubric editor or automatic peer-based grade adjustment is added.
 The approved FR/BR/NFR identifiers and sprint allocations are unchanged.
 
-All FR-01-12, BR-01-08 and NFR-01-05 remain allocated in the complete matrix.
-F08 production acceptance, named spreadsheet GUI import, full responsive/contrast
-inspection, assessed PDF/submission and personal December UAT/video/retests
-remain owned/dated work in the finish plan. S2 tag/authenticated smoke and
-actual RC continuity are completed evidence, not pending implementation.
-The NFR-05 10-second target has an actual built-container measurement on
-named CI images; that is not a Cloud Run cold-start measurement. General
-credential hygiene and whole-product coverage are not inferred from a green
-unit test or from requirements merely being allocated to a sprint.
+All FR-01–12, BR-01–08 and NFR-01–05 remain allocated in the
+[final traceability matrix](traceability.md). Interactive spreadsheet import
+and the full responsive and contrast inspections remain open verification
+items. The final CI container began returning a valid health response at
+357.88 ms against the NFR-05 10-second target. Deployment readiness, durable
+readback, credential checks, and independent acceptance each have their own
+evidence and scope in the [final evidence map](sprints/final-delivery/evidence-map.md).
