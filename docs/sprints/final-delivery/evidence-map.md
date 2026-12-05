@@ -56,7 +56,9 @@ The selected figures come from GitHub Actions run 47292004208 on commit `c0ce306
 
 ## Part D — QA and independent UAT
 
-The final candidate passed 207 backend, 74 frontend, and 10 browser tests plus the application and Docker builds on main. The CI-built container reached readiness in 357.88 ms against the NFR-05 limit of 10,000 ms. After rollout, the team recovered the saved synthetic team name, member count, and proposal state from the previous release through the authenticated Teams API. The detailed procedure and deployment evidence are retained in #129. Its Calc automation verified the CSV import conditions it records, with interactive Calc verification still pending. [Release and QA evidence](https://github.com/Magiciancat9/Course_management/issues/129) · [Main CI and deployment](https://github.com/Magiciancat9/Course_management/actions/runs/47292004208)
+The final candidate passed 207 backend, 74 frontend, and 10 browser tests plus the application and Docker builds on main. In CI, the monotonic timer ran from just before `docker run` to the first valid HTTP 200 response from `/api/health`. It recorded **357.88 ms**, within the NFR-05 limit of **10,000 ms**. After stopping the timer, the script separately checked database readiness at `/api/ready` and verified that `/` served the built client. Both checks passed. [CI startup measurement](https://github.com/Magiciancat9/Course_management/actions/runs/47292004208/artifacts/15820435973)
+
+After rollout, the team recovered the saved synthetic team name, member count, and proposal state from the previous release through the authenticated Teams API. #129 retains the deployment procedure and automated Calc import evidence. Interactive Calc verification remains pending. [Release and QA evidence](https://github.com/Magiciancat9/Course_management/issues/129) · [Main CI and deployment](https://github.com/Magiciancat9/Course_management/actions/runs/47292004208)
 
 FastTrack returned `evidence_Fasttrack.zip` for the same source commit, dated 5 December 2026 (ICT). Supapanya was the sole FastTrack tester, as confirmed by Tatchakorn. The findings CSV records Codex assistance for two retests. The 10 case IDs have 42 passing subcheck rows in total. The browser run `FASTTRACK-20261205-01` covers 35 rows on Cloud Run. The separate `FASTTRACK-20261205-BACKEND-01` run covers seven rows using disposable local PostgreSQL fixtures on the same source. Its six integration suites report 73 passing tests. [Sanitized UAT record](https://github.com/Magiciancat9/Course_management/issues/130#issuecomment-7440654955)
 
@@ -82,7 +84,7 @@ The two earlier verification blockers have passing retest evidence. **UAT-F01** 
 - [ ] Confirm the full matrix still covers every baseline requirement and approved change.
 - [ ] Confirm source documents are embedded, with readable page navigation and no link-only substitutes.
 - [ ] Record status for F-01–F-08 and attach selected final-version evidence spanning Sprints 1–3, with feature/AC IDs and the exact source/run/release.
-- [ ] Compare final NFR evidence with the defined targets. For NFR-05, retain measured built-container HTTP health readiness against the 10-second target. Use the defined access and persistence checks for the other relevant NFRs.
+- [ ] Compare final NFR evidence with the defined targets. For NFR-05, retain the CI time from before `docker run` to the first valid `/api/health` response against the 10-second target. Use the defined access and persistence checks for the other relevant NFRs.
 - [ ] Reconcile every final result with #129 and the independent UAT/retest record in #130.
 - [ ] Keep unresolved, failed, skipped, and unexecuted work explicit.
 - [ ] Obtain Pawarit's substantive review of the assembled matrix and evidence map.
