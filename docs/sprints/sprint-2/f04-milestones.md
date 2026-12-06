@@ -4,8 +4,13 @@
 reviewed/merged via PR #116, integrated/deployed on main through PR #119.
 The complete contract/AC/STS below is retained; [per-AC actual verification](../deliverable-2/verification-register.md)
 and [current release register](../deliverable-2/continuity-and-status.md)
-separate tested implementation from #97's remaining accepted-tag/authenticated
-release gates. Original pre-code and feature-head execution claims stay dated.
+separate the feature-head execution from the accepted Sprint 2 tag and its
+authenticated deployment. Original pre-code and feature-head execution claims stay dated.
+
+**Final Delivery evidence ([#128](https://github.com/Magiciancat9/Course_management/issues/128)).**
+See [F-04 execution steps](../final-delivery/workflow-evidence.md) for the
+serving-version workflow evidence and reference tests (S2-F04-T01, T07 and T11).
+FastTrack FD-UAT-04 observed draft readback, student visibility before/after publication on the assessed release, and direct authorization separately on the same-source local fixture; see A-128-01.
 
 **25 Nov integration update (#97):** feature implementations were independently
 reviewed and merged in PR #116/#117/#118. The feature-head history below retains
@@ -15,7 +20,7 @@ combined maintained-main candidate, all Sprint 2 AC and pending release gates.
 **Contract:** S2-F04 v1.1, 25 Nov 2026; contract reviewed via PR #107 (`8eea6f0`), implementation independently reviewed and merged via PR #116.
 **Feature owner:** `martinvadre`; **draft author:** `Magiciancat9`; independent code reviewer: `Magiciancat9`. **Issue:** [#94](https://github.com/Magiciancat9/Course_management/issues/94).
 **Links:** FR-06; NFR-01/02/04/05; F-01 dependency.
-**Implementation / new tests / accepted release:** YES (branch `feat/94-f04-milestones`) / PASS (54 server, 26 client, 4 E2E) / PENDING SPRINT 2 RELEASE.
+**Implementation / new tests / accepted release:** YES (branch `feat/94-f04-milestones`) / PASS (54 server, 26 client, 4 E2E) / Accepted Sprint 2 tag `v1.1.0-sprint2` (`07ffd8f`).
 
 The [shared contract](../deliverable-2/shared-contract.md) supplies access,
 time, error, transaction, migration and DoD conventions. This feature is

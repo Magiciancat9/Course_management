@@ -4,18 +4,23 @@
 reviewed/merged via PR #118, integrated/deployed on main through PR #119.
 The complete contract/AC/STS below is retained; [per-AC actual verification](../deliverable-2/verification-register.md)
 and [current release register](../deliverable-2/continuity-and-status.md)
-separate tested implementation from #97's remaining accepted-tag/authenticated
-release gates. Original pre-code and feature-head execution claims stay dated.
+separate the feature-head execution from the accepted Sprint 2 tag and its
+authenticated deployment. Original pre-code and feature-head execution claims stay dated.
+
+**Final Delivery evidence ([#128](https://github.com/Magiciancat9/Course_management/issues/128)).**
+See [F-06 execution steps](../final-delivery/workflow-evidence.md) for the
+serving-version workflow evidence and reference tests (S2-F06-T05, T07 and T10).
+FastTrack FD-UAT-06 observed persisted instructor grading and owning-student readback after publication on the assessed release; see A-128-02. Automated zero and stale-version checks are recorded separately.
 
 **25 Nov integration update (#97):** feature implementations were independently
 reviewed and merged in PR #116/#117/#118. The feature-head history below retains
 its original scope; [accepted-release.md](accepted-release.md) records the
 combined maintained-main candidate, all Sprint 2 AC and pending release gates.
 
-**Contract:** S2-F06 v1.1, 25 Nov 2026; contract reviewed via PR #107 (`8eea6f0`), implementation independently reviewed and merged via PR #116.
+**Contract:** S2-F06 v1.1, 25 Nov 2026; contract reviewed via PR #107 (`8eea6f0`), implementation independently reviewed and merged via PR #118.
 **Feature owner:** `martinvadre`; draft author `Magiciancat9`; independent code reviewer `Magiciancat9`. **Issue:** [#96](https://github.com/Magiciancat9/Course_management/issues/96).
 **Links:** FR-08, BR-06/08, NFR-01/02/04; depends on [F-05](f05-submissions.md) (PR #117 / `88fb036`).
-**Implemented / executed / accepted:** YES (branch `feat/96-f06-grading`) / PASS (93 server, 41 client, 6 E2E) / PENDING SPRINT 2 RELEASE.
+**Implemented / executed / accepted:** YES (branch `feat/96-f06-grading`) / PASS (93 server, 41 client, 6 E2E) / Accepted Sprint 2 tag `v1.1.0-sprint2` (`07ffd8f`).
 
 ## 1. Workflow and feature SDS
 

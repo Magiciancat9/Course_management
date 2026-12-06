@@ -1,10 +1,14 @@
 # System-Level Software Design Specification
 
-**26 Nov 2026 reconciliation (#100).** The [version/release register](sprints/deliverable-2/continuity-and-status.md)
-distinguishes accepted S2, deployed S1–F07 main `dd9d85a`, and reviewed F08
-staging `14178f1` (#124). Architecture/API below describe implemented staging;
-F08 is not yet deployed main. Requirements/contracts and numbered AC/STS/DoD
-retain their reviewed scope and explicit verification limits.
+**Final Delivery reconciliation (#128, 6 Dec 2026 ICT).** Architecture and API
+below describe the assessed F-01–F-08 candidate `c0ce306` (#133), deployed and
+tested as recorded in [#129](https://github.com/Magiciancat9/Course_management/issues/129).
+The [workflow evidence handoff](sprints/final-delivery/workflow-evidence.md)
+distinguishes staging, exact-source CI, FastTrack's assessed revision, and the
+subsequent documentation-only rollout. The
+[26 Nov release register](sprints/deliverable-2/continuity-and-status.md)
+remains the historical snapshot. Existing contracts and AC/STS/DoD scope do
+not change.
 
 ## 1. Architecture and responsibility
 
@@ -16,7 +20,7 @@ retain their reviewed scope and explicit verification limits.
 | Prisma / PostgreSQL | Typed client, persistent users/team/proposal, revoked JWTs, catalogue, immutable submission content/publications and attributed task events |
 | Delivery | Reusable GitHub CI on disposable PostgreSQL, multi-stage Docker, Artifact Registry, reviewed-main guard and WIF-based Cloud Run/SQL/Secret Manager release |
 | Peer evaluation (#101) | Confidential API/UI, completion/membership/version validation, explicit DTOs/no-store; reviewed #122 and deployed #123 |
-| F08 analytics/CSV (#124 staging) | Instructor-only coherent snapshot and byte-preserving CSV download; implemented/tested/reviewed; not deployed main |
+| F-08 analytics/CSV (#124, #133) | Instructor-only coherent snapshot and byte-preserving CSV download; reviewed on staging, deployed with #133 |
 
 ```mermaid
 flowchart LR
@@ -38,9 +42,9 @@ no new instructor-assignment/enrolment subsystem is silently assumed.
 
 ## 2. Current data model and durable invariants
 
-The #101 feature schema has 14 models; reviewed S3-TASK staging has 13.
-Deployed S2-MAIN has the original 11; Task/TaskEvent are reviewed on S3
-staging, and PeerEvaluation exists on the new feature candidate only.
+The assessed Prisma schema has 14 models, adding Task, TaskEvent and
+PeerEvaluation to the 11-model S2 baseline. F-08 derives its snapshot and
+export from those persisted records; it adds no table or migration.
 
 ```mermaid
 erDiagram
@@ -70,7 +74,7 @@ erDiagram
 `RevokedToken` stores JWT jti/expiry independently, not a foreign-key session
 row to User. The diagram's user/task relation summarizes separate creator,
 updater and nullable assignee FKs. Peer evaluator/evaluatee are distinct FKs;
-the diagram includes the feature candidate, not a claim of deployed schema.
+the diagram describes the assessed schema and omits some secondary FKs.
 
 | Resource / constraint | Persistence and authorization significance |
 | --- | --- |
@@ -138,17 +142,18 @@ values, .env files and generated data dumps stay outside Git/report source.
 - Grading: instructor draft save versus explicit publish, score0-100,
   unsaved-input publication guard and stale content-version recovery; owning
   students see only current-version published evaluation.
-- Tasks (S3 staging): own-team create/assign/edit/status/reopen, sprint/status
+- Tasks (deployed): own-team create/assign/edit/status/reopen, sprint/status
   filters, cursor pages, actor/time/field activity, keyboard actions and saved
   reload; instructor read-only. Token/generation/team guards discard stale
   list, load-more, mutation and activity responses.
-- Peer evaluation (#101 candidate): team/milestone/other-teammate selection,
+- Peer evaluation (deployed): team/milestone/other-teammate selection,
   server-authoritative eligibility, rating/comment create/update, own outgoing
   persisted cards; instructor paginated read-only collection. Conflict reload
   retains the typed draft and requires an explicit second save. Token, session,
   team/milestone epoch and abort checks prevent stale private results.
-- Analytics/export screens remain planned. Existing small proposal-status
-  cards are not the complete F-08 dashboard or CSV workflow.
+- Analytics & Export (F-08): instructor selects a course, reviews its totals,
+  queues and flag reasons, then downloads the selected-course gradebook.
+  Export retains original bytes and does not persist a new grade or report.
 
 Full responsive/zoom/rendered-contrast and final desktop/mobile acceptance
 are still bounded gaps in the [verification register](sprints/deliverable-2/verification-register.md).
@@ -170,7 +175,7 @@ and positive afterId. Existing Sprint 1 list shapes remain unchanged.
 | F-06 | GET/PUT `/submissions/:id/evaluation`; POST same path + `/publish` |
 | F-07 tasks | GET/POST `/teams/:teamId/tasks`; PUT `/tasks/:taskId`; GET `/tasks/:taskId/events` |
 | F-07 peer (#101) | GET `/teams/:teamId/milestones/:milestoneId/peer-evaluations/me` (own outgoing); PUT same base + `/:evaluateeId` (student author); GET base (instructor collection) |
-| F-08 analytics/export (#102 candidate) | GET `/courses/:courseId/analytics` (instructor coherent JSON snapshot); GET `/courses/:courseId/gradebook.csv` (instructor UTF-8 BOM + CRLF quoted CSV with formula-risk neutralization) |
+| F-08 analytics/export (#124, #133) | GET `/courses/:courseId/analytics` (instructor coherent JSON snapshot); GET `/courses/:courseId/gradebook.csv` (instructor UTF-8 BOM + CRLF quoted CSV with formula-risk neutralization) |
 
 Documented feature errors use safe `{error,code}` JSON: 400 invalid data/IDs,
 401 missing/invalid/revoked session, 403 role/ownership, 404 missing/context
@@ -178,8 +183,8 @@ resource, 409 prerequisite/state/version conflict. Private feature responses
 use no-store. Unsupported APIs terminate in JSON before SPA fallback; the
 historical protected proposal namespace correction remains. Do not claim the
 Express parser's malformed-JSON/oversize errors were separately normalized
-by a new feature. Analytics/CSV routes exist in reviewed staging; deployed main
-remains the earlier F07 RC until a separate reviewed promotion.
+by a new feature. Analytics and CSV routes are included in assessed main
+and follow the instructor-only boundary below.
 
 ### 3.3. Permission matrix
 
@@ -198,7 +203,7 @@ remains the earlier F07 RC until a separate reviewed promotion.
 | Task create/update | 401 | Current membership + APPROVED; current-member assignee and published same-course milestone if linked | 403 | 403 |
 | Peer own outgoing read/write (#101) | 401 | Current own membership; write requires completed milestone, own saved submission and eligible other teammate | 403 | 403 on student-only /me and writes |
 | Peer confidential collection (#101) | 401 | 403 even within own team | 403 | Authorized team/course context, paginated read-only |
-| Analytics/export (#124 staging) | 401 JSON | 403 JSON | 403 JSON | Coherent course snapshot and formula-neutralized CSV; invalid/missing course400/404 after authorization |
+| Analytics/export (#124, #133) | 401 JSON | 403 JSON | 403 JSON | Coherent course snapshot and formula-neutralized CSV; invalid/missing course400/404 after authorization |
 
 Instructor authority is global within the existing catalogue; it is not a new
 per-course enrollment assignment. General roster/task DTOs never substitute
@@ -206,11 +211,14 @@ for authorization to confidential peer details. Peer completion, rating1-5,
 no-self-rating, own outgoing visibility and instructor-only collections are
 implemented/tested/reviewed and deployed through #122/#123. General team/course/task responses
 contain no peer records; no automatic peer-to-grade adjustment is added. F-08 coherent snapshot/current-publication CSV, quoting,
-UTF-8 BOM and formula neutralization are implemented/tested in #124 staging.
+UTF-8 BOM and formula neutralization were reviewed in #124 and shipped in #133.
 RepeatableRead plus course/milestone/submission share locks and retry preserve
 coherent aggregates/current-version grades. UI download retains raw bytes;
 context/epoch/abort guards isolate sessions and cross-course grading navigation.
-Named desktop GUI spreadsheet compatibility and live F08 acceptance remain unverified.
+FastTrack observed the live dashboard/CSV baseline on the assessed
+revision; its direct role-denial subchecks ran locally on the same source.
+Automated Calc import is recorded in #129; interactive desktop Calc
+verification remains open.
 
 ### 3.4. Sessions and transaction boundaries
 
