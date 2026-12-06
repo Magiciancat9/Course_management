@@ -10,7 +10,7 @@ authenticated deployment. Original pre-code and feature-head execution claims st
 **Final Delivery evidence ([#128](https://github.com/Magiciancat9/Course_management/issues/128)).**
 See [F-04 execution steps](../final-delivery/workflow-evidence.md) for the
 serving-version workflow evidence and reference tests (S2-F04-T01, T07 and T11).
-Deployed observations are pending promotion and execution.
+FastTrack FD-UAT-04 observed draft readback, student visibility before/after publication on the assessed release, and direct authorization separately on the same-source local fixture; see A-128-01.
 
 **25 Nov integration update (#97):** feature implementations were independently
 reviewed and merged in PR #116/#117/#118. The feature-head history below retains
