@@ -34,17 +34,16 @@ are drafts for their confirmation.
 
 ## Contribution statements and AI-use declaration
 
-| Member | Draft contribution for confirmation |
+| Member | Contribution and AI use |
 | --- | --- |
-| **Tatchakorn Thamnimitr** | I led the F-07 confidential peer evaluation work in #101 and PR #122, covering eligibility, saved outgoing feedback, and role-based visibility. I reviewed Pawarit's F-04 PR #116 and coordinated the FastTrack handoff and return for Final Delivery. I used Codex to assist with F-07 engineering, evidence organization, and the recorded reviews of #116 and #133. |
-| **Pawarit Wongdaeng** | I led F-04 milestone management in #94 and PR #116, covering the additive migration, draft/publish workflow, and role checks. I reviewed Tatchakorn's F-07 PR #122 and led the assessed release promotion and release evidence under #129. I will confirm my own AI-use statement before submission. |
+| **Tatchakorn Thamnimitr** | **Draft for confirmation.** I led the F-07 confidential peer evaluation work in #101 and PR #122, covering eligibility, saved outgoing feedback, and role-based visibility. I reviewed Pawarit's F-04 PR #116 and coordinated the FastTrack handoff and return for Final Delivery. I used Codex to assist with F-07 engineering, evidence organization, and the recorded reviews of #116 and #133. |
+| **Pawarit Wongdaeng** | I led F-04 milestone management in #94 and PR #116, including the database migration, draft and publish workflow, and role checks. I reviewed the F-07 peer evaluation changes in PR #122, handled final release verification in #129, and reconciled the System-Level SDS and F-04/F-06/F-08 evidence in PR #136. I used AI assistance to organize the release evidence and cross-check the Part B references against the linked PRs and CI runs. [Statement confirmed in PR #135](https://github.com/Magiciancat9/Course_management/pull/135#issuecomment-7453440351) |
 
 **AI-use declaration for team confirmation.** Codex assisted with F-07
 engineering, recorded automated verification and evidence work, and the
 marked review activities. GitHub Actions supplied the CI outcomes. The two
 PRs record the reviewers, approved heads, and review dates. FastTrack's UAT
-report and dated decision are identified separately in Part D. Pawarit's
-personal AI-use details remain for him to confirm. [F-07 execution ledger](../sprint-3/f07-peer-execution-evidence.md)
+report and dated decision are identified separately in Part D. [F-07 execution ledger](../sprint-3/f07-peer-execution-evidence.md)
 · [Codex-assisted final release review](https://github.com/Magiciancat9/Course_management/pull/133#pullrequestreview-6183288419)
 
 ## Closure checks
