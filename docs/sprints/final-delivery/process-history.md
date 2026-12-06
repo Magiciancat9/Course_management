@@ -1,8 +1,7 @@
 # Part B engineering process and contributions
 
 **Issue #131.** The two reviewed chains below cover Sprint 2 and Sprint 3.
-Review and merge times are in ICT. Both members' contribution statements
-are drafts for their confirmation.
+Review and merge times are in ICT.
 
 ## Release history
 
@@ -48,5 +47,5 @@ report and dated decision are identified separately in Part D. [F-07 execution l
 
 ## Closure checks
 
-- [ ] Each member confirms their own contribution and AI-use wording.
+- [x] Each member confirms their own contribution and AI-use wording.
 - [ ] Each member checks the other member's attributed work and the Part B evidence before the PDF is frozen.
