@@ -36,7 +36,7 @@ are drafts for their confirmation.
 
 | Member | Contribution and AI use |
 | --- | --- |
-| **Tatchakorn Thamnimitr** | **Draft for confirmation.** I led the F-07 confidential peer evaluation work in #101 and PR #122, covering eligibility, saved outgoing feedback, and role-based visibility. I reviewed Pawarit's F-04 PR #116 and coordinated the FastTrack handoff and return for Final Delivery. I used Codex to assist with F-07 engineering, evidence organization, and the recorded reviews of #116 and #133. |
+| **Tatchakorn Thamnimitr** | I confirm that I led the F-07 peer evaluation work, reviewed the F-04 implementation, and coordinated the FastTrack handoff. I used Codex to support F-07 development, organize evidence, and assist with my reviews of PRs #116 and #133. [Statement confirmed in PR #135](https://github.com/Magiciancat9/Course_management/pull/135#issuecomment-7453763692) |
 | **Pawarit Wongdaeng** | I led F-04 milestone management in #94 and PR #116, including the database migration, draft and publish workflow, and role checks. I reviewed the F-07 peer evaluation changes in PR #122, handled final release verification in #129, and reconciled the System-Level SDS and F-04/F-06/F-08 evidence in PR #136. I used AI assistance to organize the release evidence and cross-check the Part B references against the linked PRs and CI runs. [Statement confirmed in PR #135](https://github.com/Magiciancat9/Course_management/pull/135#issuecomment-7453440351) |
 
 **AI-use declaration for team confirmation.** Codex assisted with F-07
