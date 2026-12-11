@@ -37,12 +37,12 @@ the direct capacity check belongs to the same-source local run (E-26).
 - Embed the [System-Level SDS](../../system-sds.md) and the F-04/F-06/F-08
   contracts referenced above. Keep the stable evidence IDs and use final PDF
   page numbers only after export, not the working draft's pagination.
-- Desktop CSV: [#129](https://github.com/Magiciancat9/Course_management/issues/129)
-  records automated LibreOffice Calc 26.8.3.1 import for the live export and
-  same-source synthetic edge-case file. The synthetic result covers Thai,
-  quoted punctuation/CRLF, guarded formula-like text, and zero versus blank.
-  Interactive desktop import of both files is still pending; do not promote
-  the automated result to a GUI PASS.
+- **Desktop CSV.** Pawarit's [Calc 25.2.3.2 GUI check](https://github.com/Magiciancat9/Course_management/issues/129#issuecomment-7455379678)
+  passed on synthetic CSV from the assessed exporter. It covered 14-column
+  alignment, Thai text, quoted punctuation/CRLF, formula-like text, and zero
+  versus blank. [#129](https://github.com/Magiciancat9/Course_management/issues/129)
+  separately records the automated Calc 26.8.3.1 import for the live export and
+  the synthetic file.
 - FastTrack's two findings were resolved by fixture correction or verification
   on the same assessed source, not a runtime fix. Do not mark a new-candidate
   UAT/retest as performed.
